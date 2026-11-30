@@ -1,0 +1,135 @@
+deal_id,rep,segment,amount,stage,forecast_category,days_since_activity,close_date_pushes,stalled,pushed_twice,adjusted_probability,expected_value,hubspot_expected,gap_to_hubspot
+D01598,Sam,Mid-market,64300.0,Contract sent,Commit,22,0,True,False,0.155,9951.0,57870.0,47919.0
+D01682,Kofi,Mid-market,78400.0,Contract sent,Commit,3,2,False,True,0.365,28603.0,70560.0,41957.0
+D01538,Maya,Mid-market,41000.0,Contract sent,Commit,25,1,True,False,0.155,6345.0,36900.0,30555.0
+D01655,Grace,Mid-market,60800.0,Presentation scheduled,Best case,19,2,False,True,0.151,9211.0,36480.0,27269.0
+D01719,Ivan,Mid-market,58900.0,Presentation scheduled,Best case,14,2,False,True,0.151,8923.0,35340.0,26417.0
+D01610,Lena,Mid-market,83300.0,Decision maker bought-in,Best case,3,0,False,False,0.494,41160.0,66640.0,25480.0
+D01626,Omar,Mid-market,46300.0,Decision maker bought-in,Commit,8,2,False,True,0.268,12397.0,37040.0,24643.0
+D01549,Maya,Mid-market,64700.0,Qualified to buy,Pipeline,39,1,True,False,0.026,1700.0,25880.0,24180.0
+D01562,Theo,Mid-market,64900.0,Qualified to buy,Pipeline,5,2,False,True,0.062,4019.0,25960.0,21941.0
+D01688,Kofi,Mid-market,68300.0,Presentation scheduled,Best case,2,1,False,False,0.28,19095.0,40980.0,21885.0
+D01728,Ivan,Mid-market,73300.0,Qualified to buy,Pipeline,6,0,False,False,0.114,8377.0,29320.0,20943.0
+D01654,Grace,Mid-market,62600.0,Presentation scheduled,Best case,5,0,False,False,0.28,17501.0,37560.0,20059.0
+D01698,Nadia,Mid-market,88400.0,Contract sent,Commit,12,0,False,False,0.673,59517.0,79560.0,20043.0
+D01660,Grace,Mid-market,63100.0,Decision maker bought-in,Commit,9,1,False,False,0.494,31179.0,50480.0,19301.0
+D01679,Kofi,Mid-market,59200.0,Qualified to buy,Pipeline,3,0,False,False,0.114,6766.0,23680.0,16914.0
+D01567,Theo,Mid-market,24000.0,Decision maker bought-in,Best case,25,1,True,False,0.114,2726.0,19200.0,16474.0
+D01625,Omar,Mid-market,36200.0,Presentation scheduled,Best case,1,2,False,True,0.151,5484.0,21720.0,16236.0
+D01703,Nadia,Mid-market,54400.0,Qualified to buy,Pipeline,12,0,False,False,0.114,6217.0,21760.0,15543.0
+D01681,Kofi,Mid-market,34500.0,Presentation scheduled,Best case,2,2,False,True,0.151,5227.0,20700.0,15473.0
+D01613,Lena,SMB,20700.0,Contract sent,Commit,23,0,True,False,0.155,3203.0,18630.0,15427.0
+D01702,Nadia,Mid-market,46900.0,Presentation scheduled,Best case,12,1,False,False,0.28,13112.0,28140.0,15028.0
+D01597,Sam,Mid-market,27400.0,Decision maker bought-in,Commit,2,2,False,True,0.268,7337.0,21920.0,14583.0
+D01684,Kofi,Mid-market,45300.0,Presentation scheduled,Best case,3,0,False,False,0.28,12665.0,27180.0,14515.0
+D01707,Nadia,Mid-market,26400.0,Presentation scheduled,Commit,36,0,True,False,0.064,1696.0,15840.0,14144.0
+D01721,Ivan,Mid-market,26300.0,Decision maker bought-in,Commit,5,2,False,True,0.268,7042.0,21040.0,13998.0
+D01540,Maya,Mid-market,44700.0,Decision maker bought-in,Best case,18,0,False,False,0.494,22087.0,35760.0,13673.0
+D01689,Kofi,Mid-market,43900.0,Decision maker bought-in,Best case,4,0,False,False,0.494,21692.0,35120.0,13428.0
+D01594,Sam,SMB,24900.0,Decision maker bought-in,Best case,8,2,False,True,0.268,6667.0,19920.0,13253.0
+D01580,Priya,Mid-market,34900.0,Qualified to buy,Pipeline,28,1,True,False,0.026,917.0,13960.0,13043.0
+D01733,Ivan,Mid-market,39300.0,Presentation scheduled,Best case,9,0,False,False,0.28,10987.0,23580.0,12593.0
+D01578,Priya,Mid-market,38900.0,Presentation scheduled,Best case,9,1,False,False,0.28,10875.0,23340.0,12465.0
+D01650,Grace,SMB,16500.0,Contract sent,Best case,41,1,True,False,0.155,2553.0,14850.0,12297.0
+D01628,Omar,Mid-market,34600.0,Presentation scheduled,Best case,6,1,False,False,0.28,9673.0,20760.0,11087.0
+D01670,Kofi,Mid-market,48700.0,Contract sent,Best case,4,0,False,False,0.673,32788.0,43830.0,11042.0
+D01599,Sam,Mid-market,47500.0,Contract sent,Commit,6,1,False,False,0.673,31980.0,42750.0,10770.0
+D01593,Sam,Mid-market,20000.0,Decision maker bought-in,Best case,8,2,False,True,0.268,5355.0,16000.0,10645.0
+D01690,Kofi,Mid-market,34400.0,Decision maker bought-in,Best case,18,0,False,False,0.494,16998.0,27520.0,10522.0
+D01672,Kofi,SMB,18100.0,Presentation scheduled,Best case,23,2,True,True,0.035,630.0,10860.0,10230.0
+D01638,Omar,Mid-market,31300.0,Presentation scheduled,Best case,9,1,False,False,0.28,8751.0,18780.0,10029.0
+D01546,Maya,SMB,12000.0,Contract sent,Best case,21,2,True,True,0.084,1006.0,10800.0,9794.0
+D01674,Kofi,Mid-market,21500.0,Presentation scheduled,Best case,15,4,False,True,0.151,3257.0,12900.0,9643.0
+D01544,Maya,SMB,12600.0,Contract sent,Commit,23,0,True,False,0.155,1950.0,11340.0,9390.0
+D01616,Lena,SMB,24200.0,Qualified to buy,Pipeline,31,2,True,True,0.014,344.0,9680.0,9336.0
+D01560,Theo,Mid-market,27400.0,Presentation scheduled,Best case,7,0,False,False,0.28,7660.0,16440.0,8780.0
+D01629,Omar,SMB,16200.0,Contract sent,Commit,16,2,False,True,0.365,5910.0,14580.0,8670.0
+D01615,Lena,SMB,30300.0,Qualified to buy,Pipeline,5,0,False,False,0.114,3463.0,12120.0,8657.0
+D01730,Ivan,Mid-market,27000.0,Presentation scheduled,Best case,10,1,False,False,0.28,7548.0,16200.0,8652.0
+D01600,Sam,SMB,25900.0,Presentation scheduled,Best case,3,0,False,False,0.28,7241.0,15540.0,8299.0
+D01589,Sam,SMB,26800.0,Decision maker bought-in,Commit,2,0,False,False,0.494,13242.0,21440.0,8198.0
+D01635,Omar,SMB,28200.0,Qualified to buy,Pipeline,2,1,False,False,0.114,3223.0,11280.0,8057.0
+D01619,Lena,SMB,14900.0,Decision maker bought-in,Best case,11,2,False,True,0.268,3990.0,11920.0,7930.0
+D01731,Ivan,SMB,23800.0,Presentation scheduled,Best case,3,1,False,False,0.28,6654.0,14280.0,7626.0
+D01548,Maya,SMB,14100.0,Contract sent,Commit,5,2,False,True,0.365,5144.0,12690.0,7546.0
+D01725,Ivan,Mid-market,23800.0,Decision maker bought-in,Best case,4,1,False,False,0.494,11760.0,19040.0,7280.0
+D01735,Ivan,SMB,22700.0,Presentation scheduled,Best case,2,0,False,False,0.28,6346.0,13620.0,7274.0
+D01602,Sam,SMB,15400.0,Presentation scheduled,Commit,9,3,False,True,0.151,2333.0,9240.0,6907.0
+D01541,Maya,Mid-market,30100.0,Contract sent,Commit,5,0,False,False,0.673,20265.0,27090.0,6825.0
+D01677,Kofi,SMB,21200.0,Presentation scheduled,Commit,7,0,False,False,0.28,5927.0,12720.0,6793.0
+D01676,Kofi,SMB,12600.0,Contract sent,Best case,10,2,False,True,0.365,4597.0,11340.0,6743.0
+D01536,Maya,SMB,21700.0,Decision maker bought-in,Best case,1,0,False,False,0.494,10722.0,17360.0,6638.0
+D01591,Sam,Mid-market,20400.0,Presentation scheduled,Best case,3,1,False,False,0.28,5703.0,12240.0,6537.0
+D01726,Ivan,SMB,12200.0,Presentation scheduled,Best case,31,1,True,False,0.064,784.0,7320.0,6536.0
+D01734,Ivan,SMB,14500.0,Presentation scheduled,Best case,2,2,False,True,0.151,2197.0,8700.0,6503.0
+D01704,Nadia,Mid-market,21000.0,Decision maker bought-in,Commit,1,0,False,False,0.494,10376.0,16800.0,6424.0
+D01675,Kofi,Mid-market,20700.0,Decision maker bought-in,Commit,12,1,False,False,0.494,10228.0,16560.0,6332.0
+D01577,Priya,SMB,19500.0,Presentation scheduled,Best case,11,0,False,False,0.28,5452.0,11700.0,6248.0
+D01727,Ivan,SMB,19400.0,Presentation scheduled,Best case,11,0,False,False,0.28,5424.0,11640.0,6216.0
+D01708,Nadia,SMB,25600.0,Contract sent,Commit,4,0,False,False,0.673,17236.0,23040.0,5804.0
+D01706,Nadia,Mid-market,20200.0,Qualified to buy,Pipeline,9,0,False,False,0.114,2309.0,8080.0,5771.0
+D01661,Grace,SMB,18500.0,Decision maker bought-in,Best case,13,0,False,False,0.494,9141.0,14800.0,5659.0
+D01683,Kofi,SMB,12600.0,Presentation scheduled,Best case,6,5,False,True,0.151,1909.0,7560.0,5651.0
+D01685,Kofi,Mid-market,18400.0,Decision maker bought-in,Best case,9,1,False,False,0.494,9092.0,14720.0,5628.0
+D01575,Priya,SMB,14800.0,Qualified to buy,Pipeline,23,0,True,False,0.026,389.0,5920.0,5531.0
+D01687,Kofi,SMB,19300.0,Qualified to buy,Pipeline,16,1,False,False,0.114,2206.0,7720.0,5514.0
+D01579,Priya,SMB,17300.0,Decision maker bought-in,Best case,14,0,False,False,0.494,8548.0,13840.0,5292.0
+D01658,Grace,SMB,16400.0,Presentation scheduled,Best case,9,0,False,False,0.28,4585.0,9840.0,5255.0
+D01555,Theo,SMB,17000.0,Decision maker bought-in,Commit,3,1,False,False,0.494,8400.0,13600.0,5200.0
+D01563,Theo,SMB,22900.0,Contract sent,Commit,5,0,False,False,0.673,15418.0,20610.0,5192.0
+D01559,Theo,SMB,16200.0,Decision maker bought-in,Commit,9,1,False,False,0.494,8005.0,12960.0,4955.0
+D01652,Grace,SMB,17100.0,Qualified to buy,Pipeline,4,1,False,False,0.114,1954.0,6840.0,4886.0
+D01732,Ivan,SMB,12800.0,Qualified to buy,Pipeline,27,1,True,False,0.026,336.0,5120.0,4784.0
+D01592,Sam,SMB,16100.0,Qualified to buy,Pipeline,4,1,False,False,0.114,1840.0,6440.0,4600.0
+D01601,Sam,SMB,15800.0,Qualified to buy,Pipeline,9,0,False,False,0.114,1806.0,6320.0,4514.0
+D01659,Grace,SMB,14000.0,Presentation scheduled,Best case,2,0,False,False,0.28,3914.0,8400.0,4486.0
+D01653,Grace,SMB,13800.0,Presentation scheduled,Best case,8,1,False,False,0.28,3858.0,8280.0,4422.0
+D01657,Grace,SMB,28300.0,Appointment scheduled,Pipeline,13,3,False,True,0.045,1278.0,5660.0,4382.0
+D01631,Omar,SMB,14300.0,Decision maker bought-in,Best case,17,0,False,False,0.494,7066.0,11440.0,4374.0
+D01568,Theo,SMB,7700.0,Contract sent,Commit,20,2,False,True,0.365,2809.0,6930.0,4121.0
+D01651,Grace,SMB,17900.0,Contract sent,Best case,20,1,False,False,0.673,12051.0,16110.0,4059.0
+D01633,Omar,SMB,12600.0,Presentation scheduled,Best case,1,1,False,False,0.28,3523.0,7560.0,4037.0
+D01611,Lena,SMB,17600.0,Contract sent,Commit,10,0,False,False,0.673,11850.0,15840.0,3990.0
+D01637,Omar,SMB,12900.0,Decision maker bought-in,Commit,7,0,False,False,0.494,6374.0,10320.0,3946.0
+D01701,Nadia,SMB,13500.0,Qualified to buy,Pipeline,15,0,False,False,0.114,1543.0,5400.0,3857.0
+D01724,Ivan,SMB,12000.0,Presentation scheduled,Best case,15,0,False,False,0.28,3355.0,7200.0,3845.0
+D01636,Omar,SMB,11700.0,Presentation scheduled,Best case,6,0,False,False,0.28,3271.0,7020.0,3749.0
+D01723,Ivan,SMB,11500.0,Presentation scheduled,Best case,5,0,False,False,0.28,3215.0,6900.0,3685.0
+D01634,Omar,Mid-market,12600.0,Qualified to buy,Pipeline,3,1,False,False,0.114,1440.0,5040.0,3600.0
+D01569,Theo,SMB,11500.0,Decision maker bought-in,Commit,18,1,False,False,0.494,5682.0,9200.0,3518.0
+D01617,Lena,SMB,10900.0,Presentation scheduled,Best case,6,0,False,False,0.28,3047.0,6540.0,3493.0
+D01576,Priya,SMB,10100.0,Qualified to buy,Pipeline,4,2,False,True,0.062,625.0,4040.0,3415.0
+D01581,Priya,SMB,10600.0,Presentation scheduled,Best case,4,1,False,False,0.28,2963.0,6360.0,3397.0
+D01618,Lena,SMB,9300.0,Presentation scheduled,Best case,1,0,False,False,0.28,2600.0,5580.0,2980.0
+D01699,Nadia,SMB,10400.0,Qualified to buy,Pipeline,2,1,False,False,0.114,1189.0,4160.0,2971.0
+D01656,Grace,Mid-market,13100.0,Contract sent,Commit,11,1,False,False,0.673,8820.0,11790.0,2970.0
+D01705,Nadia,Mid-market,24700.0,Appointment scheduled,Pipeline,6,0,False,False,0.083,2058.0,4940.0,2882.0
+D01596,Sam,SMB,9400.0,Decision maker bought-in,Best case,10,1,False,False,0.494,4645.0,7520.0,2875.0
+D01627,Omar,SMB,9300.0,Decision maker bought-in,Commit,6,0,False,False,0.494,4595.0,7440.0,2845.0
+D01561,Theo,SMB,8700.0,Presentation scheduled,Best case,8,0,False,False,0.28,2432.0,5220.0,2788.0
+D01542,Maya,SMB,9100.0,Decision maker bought-in,Best case,8,0,False,False,0.494,4496.0,7280.0,2784.0
+D01686,Kofi,SMB,9100.0,Decision maker bought-in,Commit,11,0,False,False,0.494,4496.0,7280.0,2784.0
+D01736,Ivan,Mid-market,23300.0,Appointment scheduled,Pipeline,14,0,False,False,0.083,1942.0,4660.0,2718.0
+D01573,Priya,SMB,8800.0,Decision maker bought-in,Commit,14,1,False,False,0.494,4348.0,7040.0,2692.0
+D01547,Maya,SMB,8400.0,Presentation scheduled,Best case,12,1,False,False,0.28,2348.0,5040.0,2692.0
+D01537,Maya,SMB,7800.0,Presentation scheduled,Best case,5,0,False,False,0.28,2181.0,4680.0,2499.0
+D01566,Theo,Mid-market,21300.0,Appointment scheduled,Pipeline,6,0,False,False,0.083,1775.0,4260.0,2485.0
+D01595,Sam,SMB,8500.0,Qualified to buy,Pipeline,9,0,False,False,0.114,971.0,3400.0,2429.0
+D01678,Kofi,SMB,7800.0,Decision maker bought-in,Best case,18,0,False,False,0.494,3854.0,6240.0,2386.0
+D01632,Omar,SMB,10400.0,Contract sent,Commit,9,0,False,False,0.673,7002.0,9360.0,2358.0
+D01535,Maya,SMB,10300.0,Contract sent,Commit,7,0,False,False,0.673,6935.0,9270.0,2335.0
+D01612,Lena,Mid-market,19200.0,Appointment scheduled,Pipeline,13,0,False,False,0.083,1600.0,3840.0,2240.0
+D01539,Maya,SMB,9200.0,Contract sent,Best case,9,0,False,False,0.673,6194.0,8280.0,2086.0
+D01671,Kofi,SMB,9100.0,Contract sent,Commit,7,1,False,False,0.673,6127.0,8190.0,2063.0
+D01558,Theo,SMB,17300.0,Appointment scheduled,Pipeline,3,1,False,False,0.083,1442.0,3460.0,2018.0
+D01614,Lena,Mid-market,16800.0,Appointment scheduled,Pipeline,11,0,False,False,0.083,1400.0,3360.0,1960.0
+D01543,Maya,SMB,6300.0,Decision maker bought-in,Best case,12,0,False,False,0.494,3113.0,5040.0,1927.0
+D01565,Theo,SMB,15600.0,Appointment scheduled,Pipeline,11,1,False,False,0.083,1300.0,3120.0,1820.0
+D01574,Priya,SMB,7700.0,Contract sent,Commit,5,1,False,False,0.673,5184.0,6930.0,1746.0
+D01630,Omar,Mid-market,14300.0,Appointment scheduled,Pipeline,6,0,False,False,0.083,1192.0,2860.0,1668.0
+D01680,Kofi,SMB,7300.0,Contract sent,Commit,7,0,False,False,0.673,4915.0,6570.0,1655.0
+D01557,Theo,SMB,7200.0,Contract sent,Commit,9,0,False,False,0.673,4848.0,6480.0,1632.0
+D01673,Kofi,SMB,4900.0,Qualified to buy,Pipeline,9,1,False,False,0.114,560.0,1960.0,1400.0
+D01720,Ivan,SMB,11600.0,Appointment scheduled,Pipeline,6,1,False,False,0.083,967.0,2320.0,1353.0
+D01556,Theo,SMB,4000.0,Contract sent,Commit,5,1,False,False,0.673,2693.0,3600.0,907.0
+D01700,Nadia,SMB,5200.0,Appointment scheduled,Pipeline,15,1,False,False,0.083,433.0,1040.0,607.0

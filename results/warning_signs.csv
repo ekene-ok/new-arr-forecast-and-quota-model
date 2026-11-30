@@ -1,0 +1,5 @@
+warning,deals,value,won_this_quarter
+1. No warning sign,301,7420000.0,0.558
+2. No activity for 3+ weeks,32,772700.0,0.094
+3. Close date moved 2+ times,54,1131000.0,0.352
+4. Both,6,114400.0,0.167

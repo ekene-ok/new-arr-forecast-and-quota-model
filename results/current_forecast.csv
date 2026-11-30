@@ -1,0 +1,14 @@
+,value
+quarter,2026Q4
+target,2400000.0
+won_by_week_9,1040000
+stage_weighted,3151850
+rep_commit,1975600
+adjusted,2176470
+adjusted_last_week,2150445
+adjusted_p10,1976400
+adjusted_p90,2379210
+chance_of_hitting_target,0.08
+late_deal_value_expected,172625
+stalled_cut,0.23
+pushed_cut,0.54

@@ -1,0 +1,6 @@
+stage,hubspot_probability,deals,won_this_quarter,slipped,lost
+Appointment scheduled,0.2,110,0.055,0.518,0.427
+Qualified to buy,0.4,194,0.093,0.485,0.423
+Presentation scheduled,0.6,247,0.243,0.405,0.352
+Decision maker bought-in,0.8,302,0.414,0.331,0.255
+Contract sent,0.9,264,0.553,0.239,0.208

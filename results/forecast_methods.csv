@@ -1,0 +1,4 @@
+method,average_miss,largest_miss,average_bias,quarters_within_10_percent
+stage_weighted,0.396,0.535,0.396,0
+rep_commit,0.081,0.163,-0.053,4
+adjusted,0.06,0.118,0.004,5
