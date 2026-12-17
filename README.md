@@ -30,6 +30,7 @@ Sales leaders have to promise a number weeks before a quarter ends. This project
 1. **Promise $2.18M, not $3.15M,** and use real closing rates from the last four quarters in place of the built-in ones
 2. **Check every promised deal each week.** No activity for three weeks, or a close date moved twice, means review it or take it off the list. See the [weekly brief](docs/weekly_business_review.md)
 3. **Hire two salespeople in January** and set full-year quotas near $1.02M, close to what a typical salesperson really sells. See the [2027 quota plan](docs/quota_plan_2027.md)
+4. **Pay higher commission rates only once a salesperson passes the full-year quota.** Checking each quarter instead would cost 2.4 times as much, mostly paid to people who end the year under quota. See the [2027 commission plan](docs/commission_plan_2027.md)
 
 ## Words used here
 
@@ -38,6 +39,7 @@ Sales leaders have to promise a number weeks before a quarter ends. This project
 - **Promised deal (Commit):** a deal a salesperson says will close this quarter
 - **Slip:** when a deal expected this quarter moves to a later one
 - **Quota:** how much new ARR each salesperson is expected to sell
+- **Commission:** the share of each sale a salesperson is paid on top of their salary
 
 <details>
 <summary><b>The full analysis: method, detail and how to run it</b> (for technical readers)</summary>
@@ -130,6 +132,23 @@ Other signals ([results/](results/)):
 
 `src/quota_capacity.py` builds capacity from the 66 quarters in which a rep was fully ramped for the whole quarter (median $249K a quarter, about $995K a year). Each of 10,000 simulated years draws every rep's quarters from that record, applies a 4% chance a quarter that a rep leaves (backfilled two months later, then four months to ramp) and ramps January hires from zero. The plan is $10.8M, about 25% above 2026. Quotas are set to add up to 110% of plan; with two January hires carrying a ramp-year quota, a ramped rep's full-year quota comes to about $1.02M, 1.02 times the median rep year.
 
+### 2027 commission plan
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/07_commission_accelerators_dark.png">
+  <img alt="Quarterly accelerators would cost 2.4 times as much as annual ones" src="charts/07_commission_accelerators.png">
+</picture>
+
+`src/commission_plan.py` turns the $1.02M quota into an account executive plan: $200K on-target earnings, 50/50 base and commission, so 9.82% of new ARR up to quota, 1.5 times that from 100% to 150% and 2 times above, uncapped. It simulates 20,000 rep years, each made of four quarters drawn from the 66 ramped rep quarters, and compares three designs that all pay the same at 100%:
+
+| Design | Commission a year, 10 ramped reps | Pay as a share of new ARR | Rate on sales above quota |
+|---|---|---|---|
+| One flat rate | $983K | 19.8% | 9.8% |
+| Accelerators measured on the year | $1.01M | 20.1% | 14.7% |
+| Accelerators measured each quarter | $1.05M | 20.5% | 18.3% |
+
+Quarterly measurement costs $67K a year over flat against $28K for annual, and 89% of rep years that end at or under quota still earn some accelerator pay, which also rewards moving deals between quarters. Only 45% of rep years reach the $1.02M quota; $956K would put 60% there, so the quota is tight and attrition is worth watching. The [plan document](docs/commission_plan_2027.md) sets out the rates, pay at each level of attainment, crediting, clawback, partner and new-hire rules, and launch steps. On-target earnings and the split are assumptions; change them at the top of the script.
+
 ### What would change the answer
 
 - If the price increase keeps pulling SMB win rates down, the adjusted forecast is still slightly high for SMB deals, and next year's capacity is lower
@@ -144,7 +163,7 @@ python src/generate_data.py        # data/
 python src/run_analysis.py         # results/
 python src/make_charts.py          # charts/
 CHART_THEME=dark python src/make_charts.py   # dark-mode charts
-python src/make_docs.py            # docs/weekly_business_review.md and docs/quota_plan_2027.md
+python src/make_docs.py            # the weekly brief, 2027 quota plan and 2027 commission plan in docs/
 python -m pytest tests
 ```
 
@@ -156,8 +175,9 @@ python -m pytest tests
 | `sql/` | Eight DuckDB queries: quarter results, stage win rates, warning signs, commit accuracy by rep, price-change drift, current quarter by rep, what moved, hygiene |
 | `src/forecast.py` | The three forecasts, the backtest and the current-quarter range |
 | `src/quota_capacity.py` | The 2027 capacity simulation and quota |
+| `src/commission_plan.py` | The 2027 commission plan and what each design costs |
 | `src/make_charts.py`, `src/brand_style.py` | Charts, light and dark |
-| `src/make_docs.py`, `docs/` | The weekly business review brief and the 2027 quota plan |
+| `src/make_docs.py`, `docs/` | The weekly business review brief, the 2027 quota plan and the 2027 commission plan |
 | `results/` | Every number in this README |
 | `tests/` | Checks that the pipeline reproduces the headline numbers |
 
