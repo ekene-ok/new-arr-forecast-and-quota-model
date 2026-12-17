@@ -38,3 +38,9 @@ hires_needed,2.0
 chance_of_plan_with_hires,0.701
 quota_per_ramped_rep,1018000.0
 median_rep_year,995000.0
+commission_base_rate,0.0982
+share_reps_at_or_above_quota,0.449
+cost_of_sales,0.201
+accelerators_annual_extra_vs_flat,28000.0
+accelerators_quarterly_extra_vs_flat,67000.0
+quarterly_paid_below_quota_share,0.894

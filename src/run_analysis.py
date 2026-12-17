@@ -1,4 +1,4 @@
-"""Runs every query in sql/, the forecast test and the quota capacity model, and writes results/.
+"""Runs every query in sql/, the forecast test, the quota capacity model and the commission plan, and writes results/.
 
 Run: python src/run_analysis.py   (makes the data first if it is missing)
 """
@@ -12,6 +12,7 @@ DATA, SQL, RES = ROOT / "data", ROOT / "sql", ROOT / "results"
 sys.path.insert(0, str(ROOT / "src"))
 import forecast
 import quota_capacity
+import commission_plan
 
 
 def load():
@@ -48,6 +49,11 @@ def main():
     record.to_csv(RES / "ramped_rep_quarters.csv", index=False)
     capacity.to_csv(RES / "capacity_by_hires.csv", index=False)
     plan.to_csv(RES / "quota_plan.csv", header=["value"])
+
+    comp_cost, comp_pay, comp = commission_plan.main(record, plan["full_year_quota_per_ramped_rep"])
+    comp_cost.to_csv(RES / "commission_cost_by_design.csv", index=False)
+    comp_pay.to_csv(RES / "commission_pay_by_attainment.csv", index=False)
+    comp.to_csv(RES / "commission_plan.csv", header=["value"])
 
     m = methods.set_index("method")
     stage = out["win_rate_by_stage"].set_index("stage")
@@ -96,6 +102,12 @@ def main():
                                            .loc[plan["hires_needed_for_even_odds"], "chance_of_plan"]),
         "quota_per_ramped_rep": plan["full_year_quota_per_ramped_rep"],
         "median_rep_year": plan["median_won_per_ramped_rep_year"],
+        "commission_base_rate": comp["base_rate"],
+        "share_reps_at_or_above_quota": comp["share_reps_at_or_above_quota"],
+        "cost_of_sales": comp["cost_of_sales_accelerated_annual"],
+        "accelerators_annual_extra_vs_flat": comp["extra_annual_vs_flat_team"],
+        "accelerators_quarterly_extra_vs_flat": comp["extra_quarterly_vs_flat_team"],
+        "quarterly_paid_below_quota_share": comp["share_at_or_below_quota_paid_accelerators_quarterly"],
     }
     pd.Series(h).to_csv(RES / "headline_numbers.csv", header=["value"])
     for k, v in h.items():

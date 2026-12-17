@@ -1,0 +1,4 @@
+design,commission_per_rep_median,commission_per_rep_average,team_commission_average,pay_top_tenth_average,cost_of_sales,commission_per_dollar_above_quota
+flat,97900.0,98300.0,983000.0,227000.0,0.1982,0.0982
+accelerated_annual,97900.0,101100.0,1011000.0,240500.0,0.201,0.1474
+accelerated_quarterly,103700.0,105000.0,1050000.0,243500.0,0.2049,0.1826
