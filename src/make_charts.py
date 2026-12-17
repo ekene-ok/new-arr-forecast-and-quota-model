@@ -112,6 +112,20 @@ def main():
     b.credit(fig, SRC)
     b.save(fig, OUT / "06_capacity_2027.png")
 
+    # 7. 2027 commission plan: what accelerators cost, measured over the year or each quarter
+    cp = pd.read_csv(RES / "commission_plan.csv", index_col=0)["value"].astype(float)
+    annual, quarterly = cp["extra_annual_vs_flat_team"], cp["extra_quarterly_vs_flat_team"]
+    fig, ax = b.chart(height=3.6, label_in=2.6)
+    b.titles(fig, f"Quarterly accelerators would cost {quarterly / annual:.1f} times as much as annual ones",
+             "Extra commission a year for 10 ramped reps, against one flat rate on every dollar")
+    b.hbar(ax, ["Measured each quarter", "Measured over the year"], [quarterly, annual], {0},
+           lambda v: f"+{money(v)}", HL, room=1.1,
+           sublabels=["rates step up above each quarter's quota", "rates step up above the annual quota"])
+    b.note_after(ax, f"+{money(quarterly)}",
+                 f"{cp['share_at_or_below_quota_paid_accelerators_quarterly']:.0%} of reps at or under quota get some")
+    b.credit(fig, SRC)
+    b.save(fig, OUT / "07_commission_accelerators.png")
+
 
 if __name__ == "__main__":
     main()
