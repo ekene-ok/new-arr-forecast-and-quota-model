@@ -48,3 +48,13 @@ def test_brief_has_a_call_and_next_steps():
     run("make_docs.py")
     text = (ROOT / "docs" / "weekly_business_review.md").read_text()
     assert "## The call" in text and "## What to do next" in text and "1. **" in text
+
+
+def test_commission_designs_pay_the_same_at_quota_and_annual_costs_less():
+    import commission_plan
+    assert commission_plan.tiered([0.5, 1.0])[1] == 1.0 and abs(commission_plan.tiered([1.2])[0] - 1.3) < 1e-9
+    pay = pd.read_csv(ROOT / "results" / "commission_pay_by_attainment.csv").set_index("attainment")
+    assert pay.loc[1.0, "flat_total_pay"] == pay.loc[1.0, "accelerated_total_pay"] == commission_plan.OTE
+    cost = pd.read_csv(ROOT / "results" / "commission_cost_by_design.csv").set_index("design")
+    assert cost.loc["flat", "team_commission_average"] < cost.loc["accelerated_annual", "team_commission_average"] \
+        < cost.loc["accelerated_quarterly", "team_commission_average"]
