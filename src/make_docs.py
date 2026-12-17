@@ -1,4 +1,4 @@
-"""Writes the weekly business review brief and next year's quota plan from results/.
+"""Writes the weekly business review brief, next year's quota plan and commission plan from results/.
 
 Run: python src/make_docs.py   (after src/run_analysis.py)
 """
@@ -137,6 +137,88 @@ def quota_doc(plan, cap):
     return "\n".join(lines)
 
 
+def commission_doc(c, cost, pay, h):
+    c = c.astype(float)
+    rate = c["base_rate"]
+    quota = c["quota"]
+    d = cost.set_index("design")
+    bands = [("Up to 100% of quota", f"$0 to {money(quota)}", rate),
+             ("100% to 150%", f"{money(quota)} to {money(quota * 1.5)}", rate * 1.5),
+             ("Above 150%", f"above {money(quota * 1.5)}", rate * 2)]
+    lines = [
+        "# 2027 commission plan: account executives",
+        "",
+        "Tidewell (made-up company and data) | Prepared for the Director of Sales, FP&A and HR",
+        "",
+        "## The short version",
+        "",
+        f"- **On-target pay of {money(c['ote'])}, split 50/50:** {money(c['base_salary'])} base salary and "
+        f"{money(c['target_commission'])} in commission at the full-year quota of {money(quota)}. That is "
+        f"{rate:.2%} of every dollar of new ARR up to quota",
+        "- **Higher rates above quota, with no cap:** 1.5 times the rate from 100% to 150% of quota, 2 times above that",
+        f"- **Measure the higher rates on the year to date, never quarter by quarter.** Quarterly measurement would add "
+        f"{money(c['extra_quarterly_vs_flat_team'])} a year against {money(c['extra_annual_vs_flat_team'])}, because "
+        f"{pct(c['share_at_or_below_quota_paid_accelerators_quarterly'])} of reps who finish the year at or under quota "
+        "would still collect them for one strong quarter",
+        f"- **Total sales pay comes to about {c['cost_of_sales_accelerated_annual']:.1%} of the new ARR it brings in**, "
+        f"against {d.loc['flat', 'cost_of_sales']:.1%} for a flat rate",
+        f"- **Expect fewer than half of reps to reach quota ({pct(c['share_reps_at_or_above_quota'])})**. A quota of "
+        f"{money(c['quota_for_60_percent_at_quota'])} would put 60% there, but the plan needs {money(quota)} unless the "
+        "hiring plan grows",
+        "",
+        "## Rates",
+        "",
+        "| Year-to-date new ARR | In dollars | Commission on each dollar in this band |",
+        "|---|---|---|",
+        *[f"| {a} | {b_} | {r:.2%} |" for a, b_, r in bands],
+        "",
+        "## What a rep earns",
+        "",
+        "| Share of quota | New ARR | Total pay, flat rate | Total pay, this plan |",
+        "|---|---|---|---|",
+        *[f"| {pct(r.attainment)} | {money(r.new_arr)} | {money(r.flat_total_pay)} | {money(r.accelerated_total_pay)} |"
+          for r in pay.itertuples()],
+        "",
+        "## Cost for 10 ramped reps, by design",
+        "",
+        "| Design | Commission a year | Pay as a share of new ARR | Rate paid on sales above quota |",
+        "|---|---|---|---|",
+        *[f"| {n} | {money(d.loc[k, 'team_commission_average'])} | {d.loc[k, 'cost_of_sales']:.1%} | "
+          f"{d.loc[k, 'commission_per_dollar_above_quota']:.1%} |"
+          for k, n in [("flat", "One flat rate"), ("accelerated_annual", "Higher rates, measured on the year (this plan)"),
+                       ("accelerated_quarterly", "Higher rates, measured each quarter")]],
+        "",
+        "## Rules",
+        "",
+        "1. **When it's earned:** on the signed contract, on first-year new ARR only. A multi-year deal counts its first year",
+        "2. **When it's paid:** each quarter, on year-to-date new ARR. Higher rates start once the year-to-date total passes "
+        "the annual quota, so one big quarter doesn't pay them early",
+        "3. **Clawback:** if a customer cancels or doesn't pay within 90 days, the commission comes back off the next payment",
+        f"4. **Partner deals:** paid at the same rates, but only once the deal is marked partner-sourced and names the "
+        f"partner. Today {int(float(h['partner_not_marked_deals']))} deals name a partner without the mark, so this rule "
+        "fixes the reporting gap without extra admin",
+        "5. **New hires:** same rates, with a quota that builds over the first four months as they ramp",
+        "6. **Leavers:** paid on deals signed before their last day, subject to the clawback rule",
+        "",
+        "## How it was worked out",
+        "",
+        f"- {int(c['rep_years_simulated']):,} rep years, each built from four quarters drawn from what fully ramped reps "
+        "actually won over the last two years",
+        "- On-target pay of $200K and the 50/50 split are assumptions for a mid-market software sales role; change them in "
+        "`src/commission_plan.py` and re-run",
+        "",
+        "## Before launch",
+        "",
+        "1. **Finance signs off the cost** alongside the hiring plan",
+        "2. **HR reviews the plan document** and every rep signs it before 1 January",
+        "3. **Test the payout math on 2026 deals** in the commission tool before the first payment, and fix any deal the "
+        "tool credits differently from the CRM",
+        "4. **Check at mid-year:** if fewer than 40% of reps are on pace, revisit the quotas, not the rates",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main():
     DOCS.mkdir(exist_ok=True)
     h = pd.read_csv(RES / "headline_numbers.csv", index_col=0)["value"]
@@ -148,7 +230,11 @@ def main():
     plan = pd.read_csv(RES / "quota_plan.csv", index_col=0)["value"]
     cap = pd.read_csv(RES / "capacity_by_hires.csv")
     (DOCS / "quota_plan_2027.md").write_text(quota_doc(plan, cap))
-    print("docs/weekly_business_review.md and docs/quota_plan_2027.md written")
+    comp = pd.read_csv(RES / "commission_plan.csv", index_col=0)["value"]
+    cost = pd.read_csv(RES / "commission_cost_by_design.csv")
+    pay = pd.read_csv(RES / "commission_pay_by_attainment.csv")
+    (DOCS / "commission_plan_2027.md").write_text(commission_doc(comp, cost, pay, h))
+    print("docs/weekly_business_review.md, docs/quota_plan_2027.md and docs/commission_plan_2027.md written")
 
 
 if __name__ == "__main__":
